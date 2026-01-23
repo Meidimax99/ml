@@ -1,0 +1,3 @@
+[submodule "diffencoding/cbmp"]
+	path = diffencoding/cbmp
+	url = git@github.com:mattflow/cbmp.git
