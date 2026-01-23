@@ -3,14 +3,18 @@ TARGET = prog
 LIBS = -lm
 CC = gcc
 CFLAGS = -g -Wall
+DATA = data
 
-.PHONY: default all clean run
+.PHONY: default all clean run plot
 
 default: $(TARGET)
 
+	
+NUMBERS = 1 2 3 4 5 6 7 8
+TIMESTAMP = $(shell date +%F_%H%M)
 run: default
-	./$(TARGET) test.bmp out.bmp
-	eog out.bmp
+	mkdir $(DATA)/$(TIMESTAMP)
+	$(foreach var,$(NUMBERS),./$(TARGET) test.bmp $(DATA)/$(TIMESTAMP)/out$(var).bmp $(var) > $(DATA)/$(TIMESTAMP)/data$(var).dat ;)
 
 all: default
 
@@ -26,6 +30,10 @@ HEADERS += cbmp/cbmp.h
 
 $(TARGET): $(OBJECTS)
 	$(CC) $(OBJECTS) -Wall $(LIBS) -o $@
+
+# use make plot ARGS="data.file"
+plot: 
+	python3 plot.py $(ARGS)
 
 clean:
 	-rm -f *.o
