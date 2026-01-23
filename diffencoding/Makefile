@@ -10,7 +10,7 @@ default: $(TARGET)
 
 run: default
 	./$(TARGET) test.bmp out.bmp
-	okular out.bmp
+	eog out.bmp
 
 all: default
 

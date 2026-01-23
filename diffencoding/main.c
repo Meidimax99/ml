@@ -14,19 +14,34 @@ int main(int argc, char **argv) {
 
     // Gets image height in pixels
     height = get_height(bmp);
+    
+    unsigned int px, first, new_value, prev;
+    int diff, compressed, undershoot;
 
-    for (x = 0; x < width; x++)
+    get_pixel_rgb(bmp, 0, 0, &r, &g, &b);
+
+    first = (r + g + b) / 3;
+    prev = first;
+    for (y = 0; y < height; y++)
     {
-        for (y = 0; y < height; y++)
+        for (x = 0; x < width; x++)
         {
             // Gets pixel rgb values at point (x, y)
             get_pixel_rgb(bmp, x, y, &r, &g, &b);
 
-            unsigned int gray = r + g + b;
-            gray = gray / 3;
+            px = (r + g + b) / 3;
+            
+            diff = new_value - prev;
 
+            // TODO Compression operation here
+            compressed = diff;
+            
+            undershoot = diff - compressed; 
+
+            new_value = px + compressed;
             // Sets pixel rgb values at point (x, y)
-            set_pixel_rgb(bmp, x, y, gray, gray, gray);
+            set_pixel_rgb(bmp, x, y, new_value, new_value, new_value);
+            prev = new_value;
         }
     }
 
